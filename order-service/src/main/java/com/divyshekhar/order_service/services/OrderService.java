@@ -22,7 +22,7 @@ public class OrderService {
     }
     public Order createOrder(Order order){
         UserDto user = webClient.get()
-                .uri("http://localhost:8081/users/{id}", order.getUserId())
+                .uri("http://gateway:8080/users/{id}", order.getUserId())
                 .retrieve()
                 .bodyToMono(UserDto.class)
                 .block();
@@ -31,7 +31,7 @@ public class OrderService {
         }
 
         RestaurantDto restaurant = webClient.get()
-                .uri("http://localhost:8082/restaurants/{id}", order.getRestaurantId())
+                .uri("http://gateway:8080/restaurants/{id}", order.getRestaurantId())
                 .retrieve()
                 .bodyToMono(RestaurantDto.class)
                 .block();
