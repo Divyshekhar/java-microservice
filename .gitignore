@@ -1,0 +1,35 @@
+# Build output
+target/
+build/
+out/
+
+# Environment files
+.env
+*.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# Spring Boot
+application-local.properties
+application-local.yml
+
+# Jars
+*.jar
+*.war
+
+# Docker
+*.pid

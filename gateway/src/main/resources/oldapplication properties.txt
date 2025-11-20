@@ -1,0 +1,36 @@
+The spring cloud gateway server webflux does not work with the
+application.properties format
+It requires application.yml
+
+
+the yml file that is required to set up the api gateway
+spring:
+    application:
+        name: gateway
+
+    cloud:
+        gateway:
+            server:
+                webflux:
+                    routes:
+                        -id: user-service
+                         uri: http://localhost:8081
+                         predicates:
+                            -Path=/users/**
+                        -id: restaurant-service
+                         uri: http://localhost:8082
+                         predicates:
+                            -Path=/restaurants/**
+                        -id: order-service
+                         uri: http://localhost:8083
+                         predicates:
+                            -Path=/orders/**
+server:
+    port:8080
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: "*"
+
